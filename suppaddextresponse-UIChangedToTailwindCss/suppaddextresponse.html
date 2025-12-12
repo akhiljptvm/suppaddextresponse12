@@ -1,0 +1,657 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- mick@askmick.co.uk March 2020 Modified SUPPLIER ADD to show existing data and provide a "Save for Later" -->
+  <!-- There are modifications to give Field Names in each of the separate TAB PAGE templates and limit all Textareas to 500 chars -->
+  <!-- removed unwanted field numbers -->
+  <!-- fixed spelling of prosecutions -->
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+  <title>Supplier Web Request for Information</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --font-sans: 'Inter', sans-serif;
+      --color-gray-50: #f9fafb;
+      --color-gray-100: #f3f4f6;
+      --color-gray-200: #e5e7eb;
+      --color-gray-300: #d1d5db;
+      --color-gray-700: #374151;
+      --color-gray-800: #1f2937;
+      --color-gray-900: #111827;
+
+      --color-blue-50: #eff6ff;
+      --color-blue-100: #dbeafe;
+      --color-blue-500: #3b82f6;
+      --color-blue-600: #2563eb;
+      --color-blue-700: #1d4ed8;
+      --color-blue-800: #1e40af;
+      --color-blue-900: #1e3a8a;
+
+      --color-sky-300: #7dd3fc;
+      --color-sky-600: #0284c7;
+
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--color-gray-50);
+      color: var(--color-gray-800);
+      line-height: 1.5;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .page-wrapper {
+      min-height: 100vh;
+      padding: 2.5rem 1rem;
+    }
+
+    .main-container {
+      max-width: 64rem;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .card {
+      background-color: white;
+      border-radius: 1rem;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      overflow: hidden;
+      border: 1px solid var(--color-gray-100);
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(to right, #1d4ed8, #0284c7);
+      padding: 2.5rem 2rem;
+
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header-circle-1 {
+      position: absolute;
+      top: 0;
+      right: 0;
+      margin-top: -1rem;
+      margin-right: -1rem;
+      width: 6rem;
+      height: 6rem;
+      background-color: white;
+      opacity: 0.1;
+      border-radius: 9999px;
+      filter: blur(24px);
+    }
+
+    .header-circle-2 {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      margin-bottom: -1rem;
+      margin-left: -1rem;
+      width: 8rem;
+      height: 8rem;
+      background-color: var(--color-sky-300);
+      opacity: 0.1;
+      border-radius: 9999px;
+      filter: blur(24px);
+    }
+
+    .header-content {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .header-title h1 {
+      font-size: 1.875rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin: 0 0 0.5rem 0;
+    }
+
+    .header-title p {
+      color: var(--color-blue-100);
+      font-size: 1.125rem;
+      opacity: 0.9;
+      margin: 0;
+    }
+
+
+    .btn {
+      font-weight: 500;
+      padding: 0.5rem 1.5rem;
+      border-radius: 0.5rem;
+      transition: all 0.2s;
+      cursor: pointer;
+      display: inline-block;
+      text-align: center;
+      border: 1px solid transparent;
+      font-size: 1rem;
+    }
+
+    .btn-header-save {
+      background-color: rgba(255, 255, 255, 0.2);
+      color: white;
+      border-color: rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(4px);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-header-save:hover {
+      background-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-footer-secondary {
+      background-color: white;
+      border-color: var(--color-gray-300);
+      color: var(--color-gray-700);
+      width: 100%;
+    }
+
+    .btn-footer-secondary:hover {
+      background-color: var(--color-gray-50);
+      color: var(--color-gray-900);
+    }
+
+    .btn-footer-primary {
+      background-color: var(--color-blue-600);
+      color: white;
+      width: 100%;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-footer-primary:hover {
+      background-color: var(--color-blue-700);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Responsive */
+    @media (min-width: 640px) {
+
+      .btn-footer-secondary,
+      .btn-footer-primary {
+        width: auto;
+      }
+
+
+    }
+
+    .content-body {
+      padding: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .content-body {
+        padding: 3rem;
+      }
+    }
+
+    .space-y-10>*+* {
+      margin-top: 2.5rem;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--color-gray-900);
+      border-left: 4px solid var(--color-blue-600);
+      padding-left: 1rem;
+      margin: 0 0 1.5rem 0;
+    }
+
+    /* Forms */
+    .form-group {
+      margin-bottom: 0;
+    }
+
+    .input-label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--color-gray-700);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--color-gray-300);
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .form-input-sm {
+      padding: 0.5rem 1rem;
+    }
+
+    .form-input:focus {
+      border-color: var(--color-blue-500);
+      box-shadow: 0 0 0 2px var(--color-blue-500);
+    }
+
+    .divider {
+      border-top: 1px solid var(--color-gray-100);
+      margin: 2.5rem 0;
+      height: 1px;
+    }
+
+    .declaration-box {
+      background-color: var(--color-blue-50);
+      border-radius: 0.75rem;
+      padding: 1.5rem;
+      border: 1px solid var(--color-blue-100);
+    }
+
+    .declaration-title {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--color-blue-900);
+      margin: 0 0 1rem 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .declaration-icon {
+      width: 1.25rem;
+      height: 1.25rem;
+      margin-right: 0.5rem;
+      fill: none;
+      stroke: currentColor;
+    }
+
+    .declaration-text {
+      font-size: 0.875rem;
+      color: var(--color-blue-800);
+      line-height: 1.625;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .declaration-text p {
+      margin: 0;
+    }
+
+    .grid-col-1 {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .grid-responsive-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .grid-responsive-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    /* Footer */
+    .footer {
+      background-color: var(--color-gray-50);
+      padding: 1.5rem 2rem;
+      border-top: 1px solid var(--color-gray-200);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .footer>*+* {
+      margin-top: 0.75rem;
+    }
+
+    @media (min-width: 640px) {
+      .footer {
+        flex-direction: row;
+        justify-content: flex-end;
+        align-items: center;
+      }
+
+      .footer>*+* {
+        margin-top: 0;
+        margin-left: 1rem;
+      }
+    }
+
+    /* Hide the old GPH logo */
+    img[src*="gph.gif"] {
+      display: none;
+    }
+  </style>
+  <script>
+    // make an array of the Field Names 
+    var FN = ["fld01", "fld02", "fld03", "fld04", "fld05", "fld06", "fld07", "fld08", "fld09", "fld10"
+      , "fld11", "fld12", "fld13", "fld14", "fld15", "fld16", "fld17", "fld18", "fld19", "fld20"
+      , "fld21", "fld22", "fld23", "fld24", "fld25", "fld26", "fld27", "fld28", "fld29", "fld30"
+      , "fld31", "fld32", "fld33", "fld34", "fld35", "fld36", "fld37", "fld38", "fld39", "fld40"
+      , "fld41", "fld42", "fld43", "fld44", "fld45", "fld46", "fld47", "fld48", "fld49", "fld50"
+      , "fld51", "fld52", "fld53", "fld54", "fld55", "fld56", "fld57", "fld58", "fld59", "fld60"
+      , "fld61", "fld62", "fld63", "fld64", "fld65", "fld66", "fld67", "fld68", "fld69", "fld70"
+      , "fld71", "fld72", "fld73", "fld74", "fld75", "fld76", "fld77", "fld78", "fld79", "fld80"
+      , "fld81", "fld82", "fld83", "fld84", "fld85", "fld86", "fld87", "fld88", "fld89", "fld90"
+      , "fld91", "fld92", "fld93", "fld94", "fld95", "fld96", "fld97", "fld98", "fld99", "fld100"
+      , "fld101", "fld102", "fld103", "fld104", "fld105", "fld106", "fld107", "fld108", "fld109", "fld110"
+      , "fld111", "fld112", "fld113", "fld114", "fld115", "fld116", "fld117", "fld118", "fld119", "fld120"
+      , "fld121", "fld122", "fld123", "fld124", "fld125", "fld126", "fld127", "fld128", "fld129", "fld130"
+      , "fld131", "fld132", "fld133", "fld134", "fld135", "fld136", "fld137", "fld138", "fld139", "fld140"
+      , "fld141", "fld142", "fld143", "fld144", "fld145", "fld146", "fld147", "fld148", "fld149", "fld150"
+      , "fld151", "fld152", "fld153", "fld154", "fld155", "fld156", "fld157", "fld158", "fld159", "fld160"
+      , "fld161", "fld162", "fld163", "fld164", "fld165"
+    ];
+    // Make an array of Field Values required - must have already had double quotes converted to single and carriage return characters converted to \n
+
+    var FV = ["", "%fld02", "", "", "", "%fld06", "%fld07", "", "%fld09", "%fld10"
+      , "%fld11", "", "", "", "", "", "", "", "", ""
+      , "", "", "%fld23", "", "%fld25", "%fld26", "%fld27", "", "%fld29", ""
+      , "", "", "", "", "", "", "%fld37", "", "", ""
+      , "", "", "", "", "", "", "", "", "%fld49", ""
+      , "%fld51", "%fld52", "", "", "", "", "%fld57", "", "", ""
+      , "", "", "", "", "", "", "", "", "", ""
+      , "", "", "", "", "", "", "", "", "", ""
+      , "", "", "", "", "", "", "", "", "", ""
+      , "", "", "", "", "", "", "", "", "", ""
+      , "", "", "%fld103", "%fld104", "%fld105", "%fld106", "%fld107", "%fld108", "%fld109", "%fld110"
+      , "%fld111", "%fld112", "%fld113", "%fld114", "%fld115", "%fld116", "%fld117", "%fld118", "%fld119", "%fld120"
+      , "%fld121", "%fld122", "%fld123", "%fld124", "%fld125", "%fld126", "%fld127", "%fld128", "%fld129", "%fld130"
+      , "%fld131", "%fld132", "%fld133", "%fld134", "%fld135", "%fld136", "%fld137", "%fld138", "%fld139", "%fld140"
+      , "%fld141", "%fld142", "%fld143", "%fld144", "%fld145", "%fld146", "%fld147", "%fld148", "%fld149", "%fld150"
+      , "%fld151", "%fld152", "%fld153", "%fld154", "%fld155", "%fld156", "%fld157", "%fld158", "", ""
+      , "", "%fld162", "%fld163", "%fld164", "%fld165"
+    ];
+
+    function clientSideInclude(id, url) {
+      var req = false;
+      // For Safari, Firefox, and other non-MS browsers
+      if (window.XMLHttpRequest) {
+        try {
+          req = new XMLHttpRequest();
+        }
+        catch (e) {
+          req = false;
+        }
+      }
+      else if (window.ActiveXObject) {
+        // For Internet Explorer on Windows
+        try {
+          req = new ActiveXObject("Msxml2.XMLHTTP");
+        }
+        catch (e) {
+          try {
+            req = new ActiveXObject("Microsoft.XMLHTTP");
+          }
+          catch (e) {
+            req = false;
+          }
+        }
+      }
+      var element = document.getElementById(id);
+      if (!element) {
+        alert("Bad id " + id +
+          "passed to clientSideInclude." +
+          "You need a div or span element " +
+          "with this id in your page.");
+        return;
+      }
+      if (req) {
+        // Synchronous request, wait till we have it all
+        req.open('GET', url, false);
+        req.send(null);
+        element.innerHTML = req.responseText;
+      }
+      else {
+        element.innerHTML =
+          "Sorry, your browser does not support " +
+          "XMLHTTPRequest objects. This page requires " +
+          "Internet Explorer 5 or better for Windows, " +
+          "or Firefox for any system, or Safari. Other " +
+          "compatible browsers may also exist.";
+      }
+    }
+    function addPages() {
+      clientSideInclude('supplier_placeholder', '/oxvirt/myForms/supplier_details_add.html');
+      clientSideInclude('contractors_placeholder', '/oxvirt/myForms/contractors_add.html');
+      clientSideInclude('payment_placeholder', '/oxvirt/myForms/payment_add.html');
+      clientSideInclude('bank_det_placeholder', '/oxvirt/myForms/bank_details_add.html');
+      clientSideInclude('insurance_placeholder', '/oxvirt/myForms/insurance_add.html');
+      clientSideInclude('disclosures_placeholder', '/oxvirt/myForms/disclosures_add.html');
+      clientSideInclude('prosecutions_placeholder', '/oxvirt/myForms/prosecutions_add.html');
+      clientSideInclude('policies_placeholder', '/oxvirt/myForms/policies_add.html');
+      setFVs();
+    }
+
+    function setFVs() {
+      // Set Field Values
+      var oFN;
+      var thisFV = "";
+      for (i = 0; i < FN.length; i++) {
+        try {
+          thisFV = FV[i].trim();
+          if (thisFV == "") {
+            //console.log("skipping field " + FN[i]);
+            continue;
+          }
+          oFN = document.getElementsByName(FN[i]);
+          // radio buttons
+          if (oFN.length > 1) {
+            if (FN[i] == "fld115") // fld115 udf_substitute has a third option
+            {
+              if (thisFV.toUpperCase() == "YES") {
+                oFN[0].checked = true;
+              }
+              else if (thisFV.toUpperCase() == "NO") {
+                oFN[1].checked = true;
+              }
+              else // N/A
+              {
+                oFN[2].checked = true;
+              }
+            }
+            else if (thisFV.toUpperCase() == "YES") {
+              oFN[0].checked = true;
+            }
+            else {
+              oFN[1].checked = true;
+            }
+          }
+          // cope with select
+          else if (oFN[0].type == "select-one") {
+            for (o = 0; o < oFN[0].options.length; o++) {
+              if (oFN[0].options[o].value == FV[i]) {
+                oFN[0].options[o].selected = true;
+              }
+            }
+          }
+          else {
+            oFN[0].value = thisFV;
+          }
+        }
+        catch (e) {
+          // do nothing
+          console.log("problem with field " + FN[i] + " value=" + thisFV);
+        }
+      }
+    }
+
+    function doSubmit() {
+      document.getElementById("goChoice").value = "_W_Confirmed";
+      document.forms[0].submit();
+    }
+
+    function doSave() {
+      document.getElementById("goChoice").value = "_W_SaveForLater";
+      document.forms[0].submit();
+    }
+
+  </script>
+</head>
+
+<body onload="addPages()">
+  <div class="page-wrapper">
+    <div class="main-container">
+      <form action="%glob_oxHREF/wFlow/webItemUpdate.p" method=post>
+
+        <!-- Main Card -->
+        <div class="card">
+
+          <!-- Header -->
+          <div class="header">
+            <div class="header-circle-1"></div>
+            <div class="header-circle-2"></div>
+
+            <div class="header-content">
+              <div class="header-title">
+                <h1>New Supplier</h1>
+                <p>Please update your information below</p>
+              </div>
+              <button class="btn btn-header-save" onClick="doSave();return false;">
+                Save for Later
+              </button>
+            </div>
+          </div>
+
+          <!-- Body -->
+          <div class="content-body space-y-10">
+
+            <!-- Section: Supplier Info -->
+            <section>
+              <h4 class="section-title">Supplier Information</h4>
+
+              <div class="grid-col-1">
+                <div>
+                  <label class="input-label">Registered Name of Company</label>
+                  <input class="form-input" type="text" name="fld02" id="fld02" value="">
+                </div>
+              </div>
+
+
+              <!--Supplier Info-->
+              <div style="margin-top: 1.5rem;">
+                <span id=supplier_placeholder name=supplier_placeholder></span>
+              </div>
+            </section>
+
+            <div class="divider"></div>
+
+            <!--Contractors-->
+            <section>
+              <span id=contractors_placeholder name=contractors_placeholder></span>
+            </section>
+
+            <div class="divider"></div>
+
+            <!--Payment Terms-->
+            <span id=payment_placeholder name=payment_placeholder></span>
+
+            <div class="divider"></div>
+
+            <!--Bank Details-->
+            <span id=bank_det_placeholder name=bank_det_placeholder></span>
+
+            <div class="divider"></div>
+
+            <!--Insurances-->
+            <span id=insurance_placeholder name=insurance_placeholder></span>
+
+            <div class="divider"></div>
+
+            <!--Disclosures-->
+            <span id=disclosures_placeholder name=disclosures_placeholder></span>
+
+            <div class="divider"></div>
+
+            <!--Presecutions-->
+            <span id=prosecutions_placeholder name=prosecutions_placeholder></span>
+
+            <div class="divider"></div>
+
+            <!--Policies-->
+            <span id=policies_placeholder name=policies_placeholder></span>
+
+            <div class="divider"></div>
+
+            <!--Declaration-->
+            <section class="declaration-box">
+              <h4 class="declaration-title">
+                <svg class="declaration-icon" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                Declaration
+              </h4>
+              <div class="declaration-text">
+                <p>
+                  Great Places Housing Group operates a No Purchase Order/No Pay policy (No Purchase Order/No Payment).
+                  The policy is in force to enable both a more efficient process within Great Places Housing Group and
+                  enable us to provide prompt payments to suppliers (As within the agreed terms of trade).
+                  Any invoice that does not quote a valid Purchase Order number will be returned and will not be paid.
+                  If you have received an official Purchase Order from Great Places Housing Group you should enter the
+                  Purchase Order number onto the invoice and resubmit. If you have not received a valid Purchase Order
+                  you should contact the person that requested the goods and/or services asking them to forward a valid
+                  Purchase Order to you; the invoice should then be re-submitted and will be paid.
+                </p>
+                <p>
+                  In applying your signature, you confirm the information given in the application is to the best of
+                  your knowledge, true at the date of signature.
+                </p>
+              </div>
+            </section>
+
+            <section class="grid-responsive-3">
+              <div>
+                <label class="input-label">Name</label>
+                <input class="form-input form-input-sm" type="text" name="fld156" id="fld156" maxlength=80>
+              </div>
+              <div>
+                <label class="input-label">Position</label>
+                <input class="form-input form-input-sm" type="text" name="fld157" id="fld157" maxlength=80>
+              </div>
+              <div>
+                <label class="input-label">Date</label>
+                <input class="form-input form-input-sm" type="text" name="fld158" id="fld158" maxlength=20>
+              </div>
+            </section>
+
+          </div>
+
+          <!-- Footer -->
+          <div class="footer footer-actions">
+            <button class="btn btn-footer-secondary" onClick="doSave();return false;">Save for Later</button>
+            <button class="btn btn-footer-primary" onClick="doSubmit();return false;">Submit Application</button>
+          </div>
+
+        </div>
+
+        <input type=hidden name="CodeKey" value="xCodeKeyx">
+        <input type=hidden name="Key" value="xKeyx">
+        <input type=hidden id="goChoice" name="goChoice" value="_W_Confirmed">
+
+      </form>
+    </div>
+  </div>
+</body>
+
+</html>
